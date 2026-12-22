@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СчётЛайв</title>
+<meta name="claude:search" content="Футбольный сайт на русском с результатами и расписанием АПЛ, Ла Лиги, Серии А, Бундеслиги и Лиги 1, таблицами АПЛ и Ла Лиги и избранными матчами. Данные — снимок на 22 декабря 2026.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--card:#fff;--ink:#171a33;--mute:#686d88;--top:#2b2f77;--live:#d92d4a;--line:#e1e3ee;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10111f;--card:#1b1d31;--ink:#eceef8;--mute:#9a9fbc;--top:#24276a;--live:#ff5a73;--line:#2d3049;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10111f;--card:#1b1d31;--ink:#eceef8;--mute:#9a9fbc;--top:#24276a;--live:#ff5a73;--line:#2d3049;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 'Roboto Condensed',sans-serif}
+header{background:var(--top);color:#fff;padding:14px;font-size:24px;font-weight:700;text-align:center}
+main{max-width:640px;margin:auto;padding:10px}nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:7px 13px;cursor:pointer}
+button.on{background:var(--ink);color:var(--card)}
+.box{background:var(--card);border-radius:12px;padding:8px 10px;margin-bottom:10px;overflow-x:auto}
+.m{display:grid;grid-template-columns:52px 1fr 28px 34px;align-items:center;border-top:1px solid var(--line);padding:8px 0;}
+.live{color:var(--live);font-weight:700}small{color:var(--mute)}.m button{border:0;padding:4px;font-size:20px;background:none}
+.big{text-align:center;font-size:34px;font-weight:700}.r{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.bar{height:6px;background:var(--live);border-radius:3px}.bar i{display:block;height:6px;background:var(--top);border-radius:3px;filter:brightness(1.6)}
+.rate{background:#1f7a4d;color:#fff;border-radius:5px;padding:0 6px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:center;border-top:1px solid var(--line)}td:nth-child(2){text-align:left}
+</style>
+</head>
+<body><header>livescore</header><main id="app"></main>
+<script>
+// Снимок данных на 22 декабря 2026
+const T={'АПЛ':'Арсенал 11 4 1,Манчестер Сити 9 4 3,Брайтон 9 3 4,Ливерпуль 8 5 3,Лидс 7 6 3,Брентфорд 6 7 3,Астон Вилла 6 7 3,Ньюкасл 7 4 5,Халл Сити 6 6 4,Челси 7 2 7,Борнмут 6 5 5,Тоттенхэм 5 5 6,Ноттингем Форест 4 6 6,Эвертон 4 6 6,Ковентри 5 1 10,Сандерленд 3 5 8,Фулхэм 2 7 7,Кристал Пэлас 3 3 10,Ипсвич 3 3 10,Манчестер Юнайтед 2 5 9','Ла Лига':'Барселона 17 0 1,Реал Мадрид 14 1 3,Атлетико 12 2 4,Бетис 9 4 4,Севилья 8 5 4,Атлетик 7 6 4,Вильярреал 8 3 6,Реал Сосьедад 8 1 9,Алавес 6 6 5,Эспаньол 5 6 6,Райо Вальекано 6 3 8,Расинг 6 3 8,Депортиво 4 7 6,Осасуна 5 4 8,Валенсия 4 5 8,Хетафе 4 4 9,Сельта 2 8 7,Леванте 2 7 8,Эльче 2 6 9,Малага 0 5 12','Серия А':'Лацио 13 3 0,Интер 11 4 1,Милан 10 5 1,Рома 10 3 3,Комо 10 3 3,Ювентус 8 3 5,Фрозиноне 8 3 5,Болонья 7 4 5,Аталанта 6 5 5,Наполи 5 6 5,Торино 5 4 7,Монца 6 1 9,Кальяри 5 2 9,Дженоа 5 2 9,Сассуоло 4 3 9,Лечче 4 1 11,Фиорентина 3 3 10,Удинезе 3 3 10,Венеция 3 2 11,Парма 3 2 11','Бундеслига':'Байер 10 1 3,Фрайбург 9 3 2,Боруссия Д 9 3 2,Бавария 8 5 1,РБ Лейпциг 8 1 5,Аугсбург 6 3 5,Эльферсберг 6 2 6,Айнтрахт 5 5 4,Хоффенхайм 6 1 7,Вердер 5 4 5,Кёльн 4 5 5,Майнц 5 2 7,Штутгарт 5 2 7,Гамбург 5 2 7,Падерборн 3 4 7,Шальке 3 4 7,Унион 1 4 9,Боруссия М 1 3 10','Лига 1':'ПСЖ 11 2 1,Марсель 9 0 5,Париж 7 3 4,Лион 7 2 5,Монако 6 5 3,Ренн 7 2 5,Лилль 6 4 4,Лорьян 6 4 4,Брест 6 3 5,Ланс 6 2 6,Ницца 6 2 6,Тулуза 4 6 4,Ле-Ман 3 6 5,Труа 4 2 8,Страсбур 4 1 9,Осер 3 4 7,Анже 3 2 9,Гавр 2 2 10'};
+const n=T['АПЛ'].split(',').map(x=>x.replace(/( \d+){3}$/,''));
+// дата UTC, хозяева, гости (номера в таблице), счёт
+const M=`19T12:30 5 7 1:4|19T15:00 10 14 1:1|19T15:00 4 16 3:0|19T15:00 1 8 2:1|19T17:30 3 11 2:1|20T14:00 2 18 4:0|20T14:00 12 13 2:1|20T14:00 15 17 2:2|20T16:30 0 19 3:2|21T20:00 9 6 0:2|26T12:30 6 4|26T15:00 13 15|26T15:00 16 2|26T15:00 18 5|26T15:00 11 10|26T17:30 8 3|26T20:00 7 1|27T14:00 14 9|27T16:30 19 12|27T19:00 17 0`.split('|').map((x,id)=>{const[d,h,a,s]=x.split(' ');return{id,d:new Date('2026-12-'+d+'Z'),h:n[h],a:n[a],s:s&&s.split(':')}});
+const X={'Ла Лига':`19 13:00,Севилья,Расинг,4:0|19 15:15,Валенсия,Эспаньол,0:2|19 17:30,Осасуна,Вильярреал,1:3|19 20:00,Барселона,Реал Сосьедад,3:0|20 13:00,Райо Вальекано,Малага,3:2|20 15:15,Сельта,Атлетико,0:2|20 17:30,Алавес,Эльче,2:0|20 17:30,Хетафе,Леванте,1:0|20 20:00,Депортиво,Реал Мадрид,0:3|21 20:00,Атлетик,Бетис,2:1|02 13:00,Райо Вальекано,Атлетико|02 15:15,Леванте,Валенсия|02 17:30,Реал Сосьедад,Осасуна|02 20:00,Эспаньол,Барселона|03 13:00,Вильярреал,Севилья|03 15:15,Реал Мадрид,Хетафе|03 17:30,Малага,Эльче|03 17:30,Расинг,Атлетик|03 20:00,Сельта,Депортиво|04 20:00,Бетис,Алавес`,
+'Серия А':`18 17:30,Фрозиноне,Лацио,2:6|18 19:45,Лечче,Интер,1:5|19 14:00,Сассуоло,Парма,4:1|19 17:00,Милан,Комо,1:1|19 19:45,Рома,Ювентус,0:3|20 11:30,Фиорентина,Болонья,1:3|20 14:00,Торино,Кальяри,1:0|20 14:00,Венеция,Монца,1:2|20 17:00,Дженоа,Удинезе,0:2|20 19:45,Аталанта,Наполи,2:2|02 11:30,Кальяри,Дженоа|02 14:00,Фиорентина,Лацио|02 14:00,Торино,Венеция|02 17:00,Рома,Фрозиноне|02 19:45,Монца,Милан|03 11:30,Интер,Сассуоло|03 14:00,Комо,Лечче|03 14:00,Удинезе,Аталанта|03 17:00,Парма,Наполи|03 19:45,Болонья,Ювентус`,
+'Бундеслига':`18 19:30,Бавария,Вердер,2:0|19 14:30,Байер,Айнтрахт,4:1|19 14:30,Аугсбург,Падерборн,3:2|19 14:30,Майнц,Кёльн,2:2|19 14:30,Эльферсберг,Гамбург,1:1|19 17:30,РБ Лейпциг,Боруссия Д,2:0|20 14:30,Фрайбург,Штутгарт,2:1|20 16:30,Унион,Хоффенхайм,1:5|20 18:30,Шальке,Боруссия М,2:1|08 19:30,Боруссия Д,Майнц|09 14:30,Штутгарт,Аугсбург|09 14:30,Хоффенхайм,Эльферсберг|09 14:30,Айнтрахт,Шальке|09 14:30,Кёльн,Фрайбург|09 14:30,Падерборн,РБ Лейпциг|09 17:30,Боруссия М,Бавария|10 14:30,Вердер,Унион|10 16:30,Гамбург,Байер`,
+'Лига 1':`11 19:45,Осер,Тулуза,1:1|12 16:15,ПСЖ,Париж,2:0|12 19:45,Анже,Страсбур,1:0|12 19:45,Брест,Труа,0:1|12 19:45,Гавр,Ле-Ман,2:0|12 19:45,Ницца,Ланс,1:2|13 14:00,Лорьян,Лилль,2:0|13 16:15,Ренн,Монако,4:2|13 19:45,Лион,Марсель,1:2|02 16:00,Брест,Марсель|02 20:00,Лорьян,Осер|02 20:00,Монако,Ницца|02 20:00,Тулуза,Анже|02 20:00,Труа,Ренн|03 14:00,Ле-Ман,Лион|03 16:15,Лилль,Страсбур|03 16:15,Париж,Гавр|03 19:45,Ланс,ПСЖ`};
+M.forEach(m=>m.lg='АПЛ');
+let id=M.length;
+for(const[lg,str]of Object.entries(X))for(const row of str.split('|')){const[t,h,a,sc]=row.split(',');const[day,time]=t.split(' ');M.push({id:id++,lg,h,a,s:sc&&sc.split(':'),d:new Date((+day<11?'2027-01-':'2026-12-')+day+'T'+time+'Z')})}
+let view='res',league='АПЛ',fav=[];
+try{fav=JSON.parse(localStorage.getItem('sl-real'))||[]}catch(e){}
+function star(i){fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.setItem('sl-real',JSON.stringify(fav))}catch(e){}draw()}
+function draw(){let h='<nav>'+[['res','Результаты'],['next','Ближайшие'],['fav','Избранное'],['tbl','Таблицы']].map(([k,t])=>`<button class="${view===k?'on':''}" onclick="view='${k}';draw()">${t}</button>`).join('')+'</nav>';
+if(view!=='fav')h+='<nav>'+Object.keys(T).map(k=>`<button class="${league===k?'on':''}" onclick="league='${k}';draw()">${k}</button>`).join('')+'</nav>';
+if(view==='tbl')h+='<div class="box"><table><tr><th>№</th><th>Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>О</th></tr>'+T[league].split(',').map((x,i)=>{const[,t,w,d,l]=x.match(/(.+) (\d+) (\d+) (\d+)/);return`<tr><td>${i+1}</td><td>${t}</td><td>${+w+ +d+ +l}</td><td>${w}</td><td>${d}</td><td>${l}</td><td><b>${3*w+ +d}</b></td></tr>`}).join('')+'</table></div>';
+else{const list=M.filter(m=>view==='fav'?fav.includes(m.id):m.lg===league&&(view==='res'?m.s:!m.s));
+h+='<div class="box">'+(view==='fav'?'':`<b>${league}</b>`)+(list.map(m=>`<div class="m"><small>${m.d.toLocaleDateString('ru',{day:'numeric',month:'short'})}<br>${m.s?'Конец':m.d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}</small><span>${view==='fav'?`<small>${m.lg}</small><br>`:''}${m.h}<br>${m.a}</span><b>${m.s?m.s.join('<br>'):'–<br>–'}</b><button aria-label="В избранное" onclick="star(${m.id})">${fav.includes(m.id)?'★':'☆'}</button></div>`).join('')||'<p>Нажмите ☆ у матча, чтобы добавить его сюда.</p>')+'</div>'}
+document.getElementById('app').innerHTML=h+'<small>Данные на 22 декабря 2026, сами не обновляются.</small>'}
+draw();
+</script>
+</body>
+</html>
